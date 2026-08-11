@@ -38,7 +38,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'user_agent' => 'HostDoctor/1.0 (Laravel; +https://github.com/1gbits/hostdoctor-laravel)',
+    'user_agent' => 'HostDoctor/1.0 (Laravel; +https://github.com/1gbitsofficial/hostdoctor-laravel)',
 
     'http' => [
         'max_redirects' => 10,

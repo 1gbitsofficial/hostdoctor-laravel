@@ -41,6 +41,10 @@ jobs:
 
       - name: Install dependencies
         run: |
+          # Older Laravel releases carry published security advisories; Composer >= 2.9
+          # refuses to resolve them by default. This is a test matrix, not production,
+          # so disable advisory blocking for the CI root project only.
+          php -r '$j = json_decode(file_get_contents("composer.json"), true); $j["config"]["policy"]["advisories"]["block"] = false; file_put_contents("composer.json", json_encode($j, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));'
           composer require "illuminate/support:${{ matrix.laravel }}" "illuminate/console:${{ matrix.laravel }}" --no-interaction --no-update
           composer require "orchestra/testbench:${{ matrix.testbench }}" --dev --no-interaction --no-update
           composer update --prefer-dist --no-interaction
