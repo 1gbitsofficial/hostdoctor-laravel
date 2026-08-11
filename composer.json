@@ -1,0 +1,66 @@
+{
+    "name": "1gbits/hostdoctor-laravel",
+    "description": "Health checks for hosts, servers and web services in Laravel. HTTP, TLS, TCP, DNS, security headers and a normalized health score.",
+    "keywords": [
+        "laravel",
+        "health-check",
+        "monitoring",
+        "diagnostics",
+        "http",
+        "tls",
+        "ssl",
+        "tcp",
+        "dns",
+        "uptime",
+        "hostdoctor"
+    ],
+    "homepage": "https://github.com/1gbits/hostdoctor-laravel",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "1Gbits",
+            "email": "info@1gbits.com",
+            "homepage": "https://1gbits.com"
+        }
+    ],
+    "require": {
+        "php": "^8.0",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-openssl": "*",
+        "illuminate/console": "^8.0|^9.0|^10.0|^11.0|^12.0",
+        "illuminate/support": "^8.0|^9.0|^10.0|^11.0|^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^6.23|^7.0|^8.0|^9.0|^10.0",
+        "phpunit/phpunit": "^9.5.10|^10.5|^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "OneGbits\\HostDoctor\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OneGbits\\HostDoctor\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "OneGbits\\HostDoctor\\HostDoctorServiceProvider"
+            ],
+            "aliases": {
+                "HostDoctor": "OneGbits\\HostDoctor\\Facades\\HostDoctor"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
